@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
+import { AnnouncementBar } from "@/components/facade/announcement-bar";
 import { CtaActions } from "@/components/CtaActions";
 import { PageTransition } from "@/components/PageTransition";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -44,6 +45,21 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         >
           Skip to content
         </a>
+        <AnnouncementBar
+          tone="dark"
+          messages={[
+            {
+              text: "Heating, cooling, and indoor air in Dallas–Fort Worth and Greater Austin.",
+              href: "/contact",
+              linkLabel: "Request service",
+            },
+            {
+              text: `The office is open ${site.hours}.`,
+              href: site.bookingUrl,
+              linkLabel: "Book a visit",
+            },
+          ]}
+        />
         <SiteHeader />
         <main id="content">
           <PageTransition>{children}</PageTransition>

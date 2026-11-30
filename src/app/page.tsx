@@ -2,18 +2,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { BrandIcon, type BrandIconName } from "@/components/BrandIcon";
 import { CtaActions } from "@/components/CtaActions";
-import { CtaBand } from "@/components/CtaBand";
-import { HeroReel } from "@/components/HeroReel";
+import { InquirySteps } from "@/components/InquirySteps";
 import { JsonLd } from "@/components/JsonLd";
-import { newsPosts } from "@/content/blog";
+import { ServiceMap } from "@/components/ServiceMap";
+import { CtaSection } from "@/components/facade/cta-section";
+import { FaqSection } from "@/components/facade/faq-section";
+import { HeroLocalBusiness } from "@/components/facade/hero-local-business";
+import { ProcessSteps } from "@/components/facade/process-steps";
+import { StatsBand } from "@/components/facade/stats-band";
 import { cities } from "@/content/cities";
 import { coordinatesFor } from "@/content/city-coordinates";
-import { ServiceMap } from "@/components/ServiceMap";
-import { formatDate } from "@/lib/content";
-import { cityPath, postPath, servicePath } from "@/lib/paths";
+import { services as catalog } from "@/content/services";
+import { site } from "@/content/site";
+import { cityPath, servicePath } from "@/lib/paths";
 import { businessSchema } from "@/lib/seo";
 
-const services: { href: string; title: string; icon: BrandIconName; image: string; body: string }[] = [
+const homeServices: { href: string; title: string; icon: BrandIconName; image: string; body: string }[] = [
   {
     href: servicePath("air-conditioning"),
     title: "Air Conditioning",
@@ -58,21 +62,6 @@ const services: { href: string; title: string; icon: BrandIconName; image: strin
   },
 ];
 
-const steps = [
-  {
-    title: "Talk with Our Team",
-    body: "Call or write. We answer with the next step and a window, and we help you schedule the visit.",
-  },
-  {
-    title: "We Show Up On Time",
-    body: "The visit is scheduled against the other jobs in that metro. If the window changes, you hear it from us.",
-  },
-  {
-    title: "Honest, Expert Solutions",
-    body: "We explain the issue in plain language, lay out the options and the cost, and only recommend what you need.",
-  },
-];
-
 const areaHighlights = [
   "dallas",
   "fort-worth",
@@ -101,211 +90,62 @@ export default function HomePage() {
     <>
       <JsonLd data={businessSchema()} />
 
-      <section className="relative min-h-[calc(100svh-4.5rem)] overflow-hidden bg-navy text-white lg:min-h-[720px]">
-        <HeroReel />
-        <div className="absolute inset-0 bg-gradient-to-b from-navy/55 via-navy/35 to-navy/65 lg:bg-gradient-to-r lg:from-navy/80 lg:via-navy/55 lg:to-navy/30" />
-        <div className="relative mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-[1200px] flex-col justify-center px-5 pb-28 pt-10 lg:grid lg:min-h-[720px] lg:items-center lg:py-16 lg:pb-16 lg:grid-cols-[1.15fr_0.85fr]">
-          <div>
-            <p className="hidden text-sm font-bold tracking-[0.14em] text-white lg:block">HEATING | COOLING | AIR QUALITY</p>
-            <h1 className="display max-w-[11ch] text-[2.85rem] uppercase leading-[0.9] text-white sm:text-6xl lg:mt-3 lg:max-w-3xl lg:text-[68px] lg:normal-case lg:leading-[0.95]">
-              Trusted comfort. Stronger homes.
-            </h1>
-            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/90 sm:text-lg lg:max-w-xl lg:text-lg">
-              Heating, cooling, and indoor air for homes and small businesses in Dallas–Fort Worth and Greater Austin. We explain the problem, then the next step.
-            </p>
-            <Link href="/services" className="mt-6 inline-flex items-center gap-2 text-base font-semibold text-white lg:hidden">
-              <span className="border-b border-white pb-0.5">See all our HVAC services</span>
-              <span aria-hidden="true">&gt;</span>
-            </Link>
-            <CtaActions
-              className="mt-6 hidden gap-3 lg:flex lg:flex-row lg:flex-wrap"
-              callClassName="btn btn-primary lg:w-auto"
-              scheduleClassName="btn btn-light lg:w-auto"
-            />
-          </div>
-        </div>
-        <div className="pointer-events-none absolute inset-0 hidden lg:block">
-          <div className="relative mx-auto h-full max-w-[1200px] px-5">
-            <Image
-              src="/brand/mascot/home-ranger-technician.png"
-              alt=""
-              width={1312}
-              height={1199}
-              sizes="(min-width: 1024px) 512px, 1px"
-              className="absolute bottom-0 right-5 w-full max-w-lg translate-y-4 drop-shadow-2xl"
-            />
-          </div>
-        </div>
-      </section>
+      <HeroLocalBusiness
+        trustItems={[
+          "Dallas–Fort Worth and Greater Austin",
+          `Open ${site.hours}`,
+          "Price in writing before work starts",
+        ]}
+        actions={
+          <CtaActions
+            className="flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+            callClassName="btn btn-primary"
+            scheduleClassName="btn btn-line"
+            scheduleLabel="Book a visit"
+          />
+        }
+      />
 
-      <section className="bg-white">
-        <div className="mx-auto grid max-w-[1200px] items-center gap-8 px-5 py-12 lg:grid-cols-2 lg:gap-10 lg:py-24">
-          <div className="relative order-2 h-64 overflow-hidden bg-navy sm:h-80 lg:order-1 lg:h-auto lg:min-h-[420px]">
-            <Image
-              src="/photos/rooftop-repair.jpg"
-              alt="Technician repairing an open rooftop air conditioner"
-              fill
-              className="object-cover"
-              sizes="(min-width: 1280px) 560px, (min-width: 1024px) 48vw, calc(100vw - 2.5rem)"
-            />
-          </div>
-          <div className="order-1 lg:order-2">
-            <h2 className="display text-4xl text-navy md:text-[44px]">Your friendly, local HVAC pros</h2>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-mute">
-              Home Ranger Services works in Dallas–Fort Worth and Greater Austin. The visit is the same in both: show up when we said we would, name the problem in plain language, and recommend only the work the house needs.
-            </p>
-          </div>
-        </div>
-      </section>
+      <StatsBand
+        stats={[
+          { value: 2, label: "Metros: Dallas–Fort Worth and Greater Austin" },
+          { value: cities.length, label: "Cities with a service-area page" },
+          { value: homeServices.length, label: "Services linked from this page" },
+        ]}
+      />
 
-      <section className="bg-navy text-white">
-        <div className="mx-auto max-w-[1200px] px-5 py-12 lg:py-24">
+      <section className="bg-background">
+        <div className="mx-auto max-w-[1200px] px-5 py-16 lg:py-24">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <h2 className="display max-w-xl text-4xl text-white md:text-[44px]">Your Dallas and Austin HVAC service team</h2>
-            <Link href="/services" className="btn btn-light w-fit">
-              See how we can help
+            <h2 className="font-display max-w-xl text-4xl text-foreground md:text-[44px]">Heating, cooling, and indoor air</h2>
+            <Link href="/services" className="btn btn-line w-fit">
+              See all services
             </Link>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:mt-12 lg:grid-cols-3 lg:gap-8">
-            {services.map((service) => (
-              <article key={service.href}>
-                <Link
-                  href={service.href}
-                  aria-label={service.title}
-                  className="relative block aspect-[4/3] overflow-hidden"
-                >
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {homeServices.map((service) => (
+              <article key={service.href} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-background">
+                <Link href={service.href} aria-label={service.title} className="relative block aspect-[4/3]">
                   <Image
                     src={service.image}
                     alt=""
                     fill
                     className="object-cover"
-                    sizes="(min-width: 1280px) 368px, (min-width: 1024px) 31vw, 46vw"
+                    sizes="(min-width: 1024px) 368px, (min-width: 640px) 46vw, calc(100vw - 2.5rem)"
                   />
                 </Link>
-                <div className="mt-4 flex items-center gap-3 text-white">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white">
+                <div className="flex flex-1 flex-col p-6">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-muted">
                     <BrandIcon name={service.icon} />
                   </span>
-                  <h3 className="text-base font-bold leading-tight lg:text-2xl">
+                  <h3 className="mt-4 text-xl font-bold text-foreground">
                     <Link href={service.href} className="hover:underline">
                       {service.title}
                     </Link>
                   </h3>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-white/75 lg:mt-3 lg:text-base">{service.body}</p>
-                <Link
-                  href={service.href}
-                  aria-label={`Learn more about ${service.title}`}
-                  className="learn-more mt-4 text-white"
-                >
-                  Learn more <span aria-hidden="true">&gt;</span>
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white">
-        <div className="mx-auto max-w-[1200px] px-5 pt-12 lg:pt-16">
-          <h2 className="display max-w-3xl text-4xl text-navy md:text-[44px]">What you can expect from us</h2>
-        </div>
-        <div className="relative mt-6 min-h-[28rem] lg:mt-8 lg:min-h-[520px]">
-          <Image
-            src="/photos/thermostat-home.jpg"
-            alt="Homeowner adjusting a thermostat"
-            fill
-            className="object-cover"
-            sizes="100vw"
-          />
-          <div className="relative mx-auto flex min-h-[28rem] max-w-[1200px] items-end px-5 py-8 lg:min-h-[520px] lg:items-center lg:justify-end lg:py-16">
-            <ol className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl lg:p-8">
-              {steps.map((step, index) => (
-                <li key={step.title} className={index < steps.length - 1 ? "mb-7" : ""}>
-                  <span className="text-sm font-bold tracking-wide text-copper">STEP 0{index + 1}</span>
-                  <h3 className="mt-2 text-2xl font-bold text-navy">{step.title}</h3>
-                  <p className="mt-2 leading-relaxed text-mute">{step.body}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#eef3f6]">
-        <div className="mx-auto max-w-[1100px] px-5 py-12 text-center lg:py-20">
-          <p className="kicker text-copper">Maintenance plans</p>
-            <h2 className="display mx-auto mt-4 max-w-3xl text-4xl text-navy md:text-[44px]">
-            HVAC maintenance for homes and businesses
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-mute">
-            Choose the path that fits the property. Documented maintenance and a written list of findings for homeowners and commercial teams in both metros.
-          </p>
-          <div className="mt-10 grid gap-5 text-left md:grid-cols-2">
-            <article className="bg-white p-8 shadow-sm">
-              <h3 className="text-2xl font-semibold text-navy">Residential HVAC Maintenance</h3>
-              <p className="mt-3 leading-relaxed text-mute">
-                A cooling visit and a heating visit, with clear findings and the filter size written down so the next season is not a surprise.
-              </p>
-              <Link href={servicePath("maintenance-plans")} className="btn btn-orange mt-6 w-full sm:w-auto">
-                Explore residential maintenance
-              </Link>
-            </article>
-            <article className="bg-white p-8 shadow-sm">
-              <h3 className="text-2xl font-semibold text-navy">Commercial HVAC Reliability</h3>
-              <p className="mt-3 leading-relaxed text-mute">
-                An equipment list, condition notes, and a priority list for light commercial systems. Repairs stay a separate, approved price.
-              </p>
-              <Link href="/commercial-plans" className="btn btn-orange mt-6 w-full sm:w-auto">
-                Explore commercial reliability plans
-              </Link>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white">
-        <div className="mx-auto max-w-[1240px] px-5 py-12 lg:py-20">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="display text-4xl md:text-[44px]">Helpful HVAC guides and news</h2>
-            <Link href="/blog" className="learn-more">
-              All guides <span aria-hidden="true">&gt;</span>
-            </Link>
-          </div>
-          <p className="mt-4 max-w-2xl text-lg text-mute">
-            Briefs on industry reporting that changes a repair or a replacement here, with a link to the original source.
-          </p>
-          <div className="mt-10 grid gap-8 md:grid-cols-2">
-            {newsPosts.map((post, index) => (
-              <article key={post.slug}>
-                <Link
-                  href={postPath(post.slug)}
-                  aria-label={post.title}
-                  className="relative block aspect-[16/10]"
-                >
-                  <Image
-                    src={index === 0 ? "/photos/thermostat.jpg" : "/photos/street-unit.jpg"}
-                    alt=""
-                    fill
-                    className="object-cover"
-                    sizes="(min-width: 1280px) 584px, (min-width: 768px) 48vw, calc(100vw - 2.5rem)"
-                  />
-                </Link>
-                <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-copper">
-                  {post.source?.name}
-                </p>
-                <h3 className="mt-2 text-2xl font-semibold leading-snug">
-                  <Link href={postPath(post.slug)}>{post.title}</Link>
-                </h3>
-                <p className="mt-3 leading-relaxed text-mute">{post.description}</p>
-                <div className="mt-4 flex items-center justify-between text-sm text-mute">
-                  <time dateTime={post.date}>{formatDate(post.date)}</time>
-                  <Link
-                    href={postPath(post.slug)}
-                    aria-label={`Read the brief: ${post.title}`}
-                    className="learn-more text-sm"
-                  >
-                    Read the brief <span aria-hidden="true">&gt;</span>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{service.body}</p>
+                  <Link href={service.href} className="learn-more mt-4 text-sm text-foreground">
+                    Learn more <span aria-hidden="true">&gt;</span>
                   </Link>
                 </div>
               </article>
@@ -314,16 +154,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#f6f7f8]">
-        <div className="mx-auto max-w-[1240px] px-5 py-12 lg:py-20">
-          <h2 className="display text-4xl md:text-[44px] lg:text-center">Serving Dallas and Austin communities.</h2>
-          <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <ProcessSteps />
+
+      <section className="bg-muted">
+        <div className="mx-auto max-w-[1200px] px-5 py-16 lg:py-24">
+          <h2 className="font-display text-4xl text-foreground md:text-[44px] lg:text-center">
+            Serving Dallas and Austin communities.
+          </h2>
+          <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr]">
             <ul className="grid gap-x-10 sm:grid-cols-2">
               {highlighted.map((city) => (
                 <li key={city.slug}>
-                  <Link href={cityPath(city.slug)} className="flex items-center gap-3 border-b border-black/5 py-3 text-lg hover:text-copper">
-                    <span className="grid h-8 w-8 place-items-center rounded-full bg-navy text-white" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+                  <Link
+                    href={cityPath(city.slug)}
+                    className="flex items-center gap-3 border-b border-border py-3 text-lg text-foreground hover:text-copper"
+                  >
+                    <span className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" className="size-4" fill="currentColor">
                         <path
                           fillRule="evenodd"
                           d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"
@@ -335,24 +182,36 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <ServiceMap
-              points={cities.map((city) => ({
-                slug: city.slug,
-                name: city.name,
-                region: city.region,
-                ...coordinatesFor(city.slug),
-              }))}
-            />
+            <div className="overflow-hidden rounded-2xl">
+              <ServiceMap
+                points={cities.map((city) => ({
+                  slug: city.slug,
+                  name: city.name,
+                  region: city.region,
+                  ...coordinatesFor(city.slug),
+                }))}
+              />
+            </div>
           </div>
           <p className="mt-8 text-center">
-            <Link href="/service-areas" className="learn-more">
+            <Link href="/service-areas" className="learn-more text-foreground">
               See every service area <span aria-hidden="true">&gt;</span>
             </Link>
           </p>
         </div>
       </section>
 
-      <CtaBand />
+      <FaqSection />
+
+      <InquirySteps
+        cities={cities.map((city) => ({ value: city.slug, label: city.name, region: city.region }))}
+        services={catalog.map((service) => ({ value: service.slug, label: service.shortName }))}
+      />
+
+      <CtaSection
+        primaryCta={{ label: "Call us", href: `tel:${site.phoneTel}` }}
+        secondaryCta={{ label: "Book a visit", href: site.bookingUrl }}
+      />
     </>
   );
 }
