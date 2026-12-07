@@ -53,7 +53,7 @@ export function businessSchema() {
       { "@type": "AdministrativeArea", name: "Dallas-Fort Worth" },
       { "@type": "AdministrativeArea", name: "Greater Austin" },
     ],
-    ...(site.phoneTel ? { telephone: site.phoneDisplay } : {}),
+    ...(site.phoneTel ? { telephone: site.phoneSchema } : {}),
     ...(site.license ? { identifier: site.license } : {}),
   };
 }

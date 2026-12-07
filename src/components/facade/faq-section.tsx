@@ -93,7 +93,7 @@ export function FaqSection({
     [items],
   );
 
-  const telHref = `tel:${phone.replace(/[^\d+]/g, "")}`;
+  const telHref = phone === site.phoneDisplay ? `tel:${site.phoneTel}` : `tel:${phone.replace(/[^\d+]/g, "")}`;
 
   return (
     <section className={cn("relative bg-background py-20 sm:py-28", className)}>
