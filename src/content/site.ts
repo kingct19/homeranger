@@ -1,13 +1,16 @@
 /**
  * Launch settings. Fill phone, license, email, and url before the site goes live.
- * phoneTel is digits only, used for tel: links. Leave both phone fields blank to hide the number.
+ * phoneTel is E.164 (+1 and digits), used for tel: links.
+ * phoneSchema is the hyphenated E.164 form used in JSON-LD telephone fields.
+ * Leave the phone fields blank to hide the number.
  */
 export const site = {
   name: "Home Ranger Services",
   url: "https://homerangerservices.com",
   email: "service@homerangerservices.com",
-  phoneTel: "19137306587",
-  phoneDisplay: "(913) 730-6587",
+  phoneTel: "+15128664585",
+  phoneDisplay: "(512) 866-4585",
+  phoneSchema: "+1-512-866-4585",
   bookingUrl:
     "https://book.housecallpro.com/book/Home-Ranger-Services/d658c4f56ca1480b88f57e41de32b52d?v2=true",
   hours: "8 a.m.–7 p.m.",
