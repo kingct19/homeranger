@@ -1,8 +1,15 @@
 import { getService } from "@/content/services";
 import type { City, CityIssue, Faq, Service, ServiceTag } from "@/content/types";
+import { capitalizedArticle, indefiniteArticle } from "@/lib/articles";
 
 export function fill(template: string, city: City) {
+  const article = indefiniteArticle(city.name);
+  const Article = capitalizedArticle(city.name);
   return template
+    .replaceAll("{A}", Article)
+    .replaceAll("{a}", article)
+    .replaceAll(/\bA (?=\{city\})/g, `${Article} `)
+    .replaceAll(/\ba (?=\{city\})/g, `${article} `)
     .replaceAll("{city}", city.name)
     .replaceAll("{county}", `${city.county} County`)
     .replaceAll("{climate}", city.climate)
@@ -127,7 +134,7 @@ export function cityFaqs(city: City): Faq[] {
     },
     {
       q: `Do you repair and replace systems in ${city.name}?`,
-      a: `Both. A ${city.name} visit starts with the failed part or the failed room. Replacement is the recommendation when a repair is unsafe or a poor spend, and the price is approved before work starts.`,
+      a: `Both. ${capitalizedArticle(city.name)} ${city.name} visit starts with the failed part or the failed room. Replacement is the recommendation when a repair is unsafe or a poor spend, and the price is approved before work starts.`,
     },
     {
       q: `Which ${city.name} neighborhoods do you cover?`,

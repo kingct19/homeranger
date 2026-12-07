@@ -65,10 +65,11 @@ export default function AboutPage() {
           <div className="flex min-h-80 items-end justify-center lg:min-h-[460px]">
             <Image
               src="/brand/mascot/home-ranger-technician.png"
-              alt=""
+              alt="Home Ranger Services HVAC technician"
               width={1312}
               height={1199}
               sizes="(min-width: 640px) 448px, calc(100vw - 2.5rem)"
+              loading="lazy"
               className="h-auto w-full max-w-md"
             />
           </div>
