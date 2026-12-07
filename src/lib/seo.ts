@@ -2,6 +2,13 @@ import type { Metadata } from "next";
 import { site } from "@/content/site";
 import type { Faq } from "@/content/types";
 
+/** Absolute apex URL. The homepage keeps a trailing slash; other paths do not. */
+export function canonicalUrl(path: string) {
+  if (path === "/" || path === "") return `${site.url}/`;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `${site.url}${normalized}`;
+}
+
 export function pageMeta({
   title,
   description,
@@ -11,14 +18,15 @@ export function pageMeta({
   description: string;
   path: string;
 }): Metadata {
+  const url = canonicalUrl(path);
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: url },
     openGraph: {
       title,
       description,
-      url: path,
+      url,
       siteName: site.name,
       type: "website",
     },

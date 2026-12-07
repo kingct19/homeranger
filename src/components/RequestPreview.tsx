@@ -69,9 +69,10 @@ function WindowCard({ portraitSrc }: { portraitSrc: string }) {
       <div className="flex items-center gap-3">
         <Image
           src={portraitSrc}
-          alt=""
+          alt="Home Ranger Services HVAC technician"
           width={80}
           height={80}
+          sizes="40px"
           className="size-10 rounded-full bg-muted object-cover object-top"
         />
         <div className="min-w-0 flex-1">

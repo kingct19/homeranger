@@ -117,11 +117,11 @@ export function HeroReel() {
     <>
       <Image
         src="/photos/outdoor-inspect.jpg"
-        alt=""
+        alt="Technician inspecting an outdoor air conditioner beside a house"
         fill
         preload
         fetchPriority="high"
-        sizes="100vw"
+        sizes="(min-width: 1024px) 520px, min(448px, calc(100vw - 2.5rem))"
         className={`object-cover transition-opacity duration-700 ${ready ? "opacity-0" : "opacity-100"}`}
       />
       {mountVideo ? (

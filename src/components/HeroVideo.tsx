@@ -29,6 +29,7 @@ export function HeroVideo({
         <Image
           src={poster}
           alt=""
+          aria-hidden="true"
           fill
           preload
           fetchPriority="high"

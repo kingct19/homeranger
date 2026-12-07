@@ -1,13 +1,12 @@
 import type { MetadataRoute } from "next";
 import { posts } from "@/content/blog";
 import { cities } from "@/content/cities";
-import { terms } from "@/content/glossary";
 import { services, locationServices } from "@/content/services";
-import { site } from "@/content/site";
+import { canonicalUrl } from "@/lib/seo";
 import { cityPath, locationPath, postPath, servicePath } from "@/lib/paths";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-09-29");
+  const builtAt = new Date();
   const staticPaths = [
     "/",
     "/services",
@@ -17,8 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq",
     "/careers",
     "/blog",
-    "/maintenance",
-    "/commercial",
     "/commercial-plans",
     "/hvac-terminology",
     "/privacy",
@@ -27,30 +24,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const entries: MetadataRoute.Sitemap = [
     ...staticPaths.map((path) => ({
-      url: `${site.url}${path === "/" ? "" : path}`,
-      lastModified,
+      url: canonicalUrl(path),
+      lastModified: builtAt,
     })),
     ...services.map((service) => ({
-      url: `${site.url}${servicePath(service.slug)}`,
-      lastModified,
+      url: canonicalUrl(servicePath(service.slug)),
+      lastModified: builtAt,
     })),
     ...cities.map((city) => ({
-      url: `${site.url}${cityPath(city.slug)}`,
-      lastModified,
+      url: canonicalUrl(cityPath(city.slug)),
+      lastModified: builtAt,
     })),
     ...cities.flatMap((city) =>
       locationServices().map((service) => ({
-        url: `${site.url}${locationPath(city.slug, service.slug)}`,
-        lastModified,
+        url: canonicalUrl(locationPath(city.slug, service.slug)),
+        lastModified: builtAt,
       })),
     ),
     ...posts.map((post) => ({
-      url: `${site.url}${postPath(post.slug)}`,
-      lastModified,
-    })),
-    ...terms.map((term) => ({
-      url: `${site.url}/hvac-terminology#${term.slug}`,
-      lastModified,
+      url: canonicalUrl(postPath(post.slug)),
+      lastModified: new Date(`${post.date}T00:00:00.000Z`),
     })),
   ];
 

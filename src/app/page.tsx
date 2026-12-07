@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BrandIcon, type BrandIconName } from "@/components/BrandIcon";
@@ -15,14 +16,25 @@ import { coordinatesFor } from "@/content/city-coordinates";
 import { services as catalog } from "@/content/services";
 import { site } from "@/content/site";
 import { cityPath, servicePath } from "@/lib/paths";
-import { businessSchema } from "@/lib/seo";
+import { businessSchema, canonicalUrl } from "@/lib/seo";
 
-const homeServices: { href: string; title: string; icon: BrandIconName; image: string; body: string }[] = [
+const homeCanonical = canonicalUrl("/");
+
+export const metadata: Metadata = {
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_US",
+  },
+};
+
+const homeServices: { href: string; title: string; icon: BrandIconName; image: string; alt: string; body: string }[] = [
   {
     href: servicePath("air-conditioning"),
     title: "Air Conditioning",
     icon: "cooling",
     image: "/photos/outdoor-inspect.jpg",
+    alt: "Technician inspecting an outdoor air conditioner beside a house",
     body: "Repair and replacement for houses that have to cool through a long Texas summer.",
   },
   {
@@ -30,6 +42,7 @@ const homeServices: { href: string; title: string; icon: BrandIconName; image: s
     title: "Heat Pumps",
     icon: "heating",
     image: "/photos/outdoor-unit.jpg",
+    alt: "Wall-mounted outdoor air conditioner",
     body: "Heating and cooling in one system, sized for the house, with backup heat checked before winter.",
   },
   {
@@ -37,6 +50,7 @@ const homeServices: { href: string; title: string; icon: BrandIconName; image: s
     title: "Heating Repairs",
     icon: "heating",
     image: "/photos/indoor-service.jpg",
+    alt: "Technician checking gauges on an indoor heating and cooling unit",
     body: "Furnace and heat-pump fixes, with the price in writing before any work starts.",
   },
   {
@@ -44,6 +58,7 @@ const homeServices: { href: string; title: string; icon: BrandIconName; image: s
     title: "Indoor Air Quality",
     icon: "air-quality",
     image: "/photos/thermostat.jpg",
+    alt: "Wall-mounted thermostat in a home",
     body: "Filters, humidity, and the returns that actually move air through the house.",
   },
   {
@@ -51,6 +66,7 @@ const homeServices: { href: string; title: string; icon: BrandIconName; image: s
     title: "Ductless Systems",
     icon: "installation",
     image: "/photos/wall-unit.jpg",
+    alt: "Wall-mounted outdoor air conditioner on the side of a house",
     body: "Room-by-room comfort for older houses and additions that should not be opened up for new ducts.",
   },
   {
@@ -58,6 +74,7 @@ const homeServices: { href: string; title: string; icon: BrandIconName; image: s
     title: "Commercial HVAC",
     icon: "repairs",
     image: "/photos/condenser-row.jpg",
+    alt: "Outdoor air conditioning units mounted together on a building",
     body: "Light commercial repair and maintenance. We show up when we said we would.",
   },
 ];
@@ -88,6 +105,9 @@ export default function HomePage() {
 
   return (
     <>
+      {/* Metadata resolution drops the trailing slash on the site root. */}
+      <link rel="canonical" href={homeCanonical} />
+      <meta property="og:url" content={homeCanonical} />
       <JsonLd data={businessSchema()} />
 
       <HeroLocalBusiness
@@ -128,7 +148,7 @@ export default function HomePage() {
                 <Link href={service.href} aria-label={service.title} className="relative block aspect-[4/3]">
                   <Image
                     src={service.image}
-                    alt=""
+                    alt={service.alt}
                     fill
                     className="object-cover"
                     sizes="(min-width: 1024px) 368px, (min-width: 640px) 46vw, calc(100vw - 2.5rem)"
