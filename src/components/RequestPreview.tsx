@@ -1,109 +1,90 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Calendar, Clock, MapPin } from "lucide-react";
+import { Clock, MapPin } from "lucide-react";
 import { site } from "@/content/site";
-import { cn } from "@/lib/utils";
 
-function PreviewCard({ className, children }: { className?: string; children: ReactNode }) {
-  return (
-    <div
-      className={cn(
-        "rounded-[20px] bg-background p-4 text-foreground shadow-[0_18px_50px_-24px_rgba(10,44,90,0.45)] ring-1 ring-border",
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
-}
+const steps = [
+  { title: "Request a visit", body: "Tell us the city and what the house is doing." },
+  { title: "We confirm your window", body: "Before anyone is on the way." },
+  { title: "You approve the price", body: "In writing, before any work starts." },
+];
 
-function VisitCard({ service, city }: { service: string; city: string }) {
-  return (
-    <PreviewCard>
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-xs font-medium text-muted-foreground">Request a visit</span>
-        <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-foreground">Not booked yet</span>
-      </div>
-      <div className="mt-3 flex items-start gap-3">
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground">
-          <Calendar className="size-4" aria-hidden />
-        </div>
-        <div className="min-w-0">
-          <p className="text-[15px] font-semibold tracking-[-0.01em]">{service || "Choose a service"}</p>
-          <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">
-            <Clock className="size-3.5 shrink-0" aria-hidden />
-            Open {site.hours}
-          </p>
-          <p className="mt-0.5 flex items-start gap-1.5 text-sm text-muted-foreground">
-            <MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-            <span>{city || "Dallas–Fort Worth and Greater Austin"}</span>
-          </p>
-        </div>
-      </div>
-    </PreviewCard>
-  );
-}
-
-function ExpectCard() {
-  return (
-    <PreviewCard>
-      <div className="flex items-center gap-3">
-        <span className="flex size-9 items-center justify-center rounded-full bg-foreground text-xs font-semibold text-background">
-          HR
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold">Before any work starts</p>
-          <p className="truncate text-xs text-muted-foreground">You approve the price</p>
-        </div>
-      </div>
-      <p className="mt-3 text-sm leading-relaxed text-foreground/80">
-        We explain the issue in plain language and only recommend the work the house needs.
-      </p>
-    </PreviewCard>
-  );
-}
-
-function WindowCard({ portraitSrc }: { portraitSrc: string }) {
-  return (
-    <PreviewCard>
-      <div className="flex items-center gap-3">
-        <Image
-          src={portraitSrc}
-          alt="Home Ranger Services HVAC technician"
-          width={80}
-          height={80}
-          sizes="40px"
-          className="size-10 rounded-full bg-muted object-cover object-top"
-        />
-        <div className="min-w-0 flex-1">
-          <p className="text-xs font-medium text-muted-foreground">A scheduled window</p>
-          <p className="truncate text-[15px] font-semibold tracking-[-0.01em]">Home Ranger</p>
-        </div>
-      </div>
-      <div className="mt-3.5 h-1.5 overflow-hidden rounded-full bg-foreground/10">
-        <div className="h-full w-1/2 rounded-full bg-brand" />
-      </div>
-      <p className="mt-2 text-xs text-muted-foreground">We confirm the window before anyone is on the way.</p>
-    </PreviewCard>
-  );
-}
-
+/** One overlay on the hero video: how a visit works, with the steps lighting up in turn. */
 export function RequestPreview({
   portraitSrc = "/brand/mascot/home-ranger-technician.png",
 }: {
   portraitSrc?: string;
 }) {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setActive((step) => (step + 1) % steps.length), 2800);
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
-    <div className="relative w-full">
-      <div className="relative grid gap-5 lg:block lg:h-[540px]">
-        <div className="lg:absolute lg:left-0 lg:top-0 lg:w-[78%] lg:max-w-[300px]">
-          <VisitCard service="Heating and cooling" city="Dallas–Fort Worth and Greater Austin" />
+    <div className="flex w-full flex-col justify-between gap-6 lg:h-[520px]">
+      <div className="flex flex-wrap gap-2 self-start">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-navy/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+          <Clock className="size-3.5 text-apricot" aria-hidden />
+          Open {site.hours}
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-navy/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+          <MapPin className="size-3.5 text-apricot" aria-hidden />
+          DFW &amp; Greater Austin
+        </span>
+      </div>
+
+      <div className="rounded-2xl bg-navy/90 p-5 text-white shadow-[0_24px_60px_-24px_rgba(7,30,61,0.8)] ring-1 ring-white/10 backdrop-blur-md">
+        <div className="flex items-center gap-3">
+          <Image
+            src={portraitSrc}
+            alt="Home Ranger Services HVAC technician"
+            width={80}
+            height={80}
+            sizes="44px"
+            className="size-11 rounded-full bg-white object-cover object-top ring-2 ring-apricot"
+          />
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-apricot">How a visit works</p>
+            <p className="text-lg font-bold leading-tight">No surprises, start to finish</p>
+          </div>
         </div>
-        <div className="lg:absolute lg:right-0 lg:top-[210px] lg:w-[82%] lg:max-w-[320px]">
-          <ExpectCard />
-        </div>
-        <div className="lg:absolute lg:bottom-0 lg:left-[4%] lg:w-[80%] lg:max-w-[300px]">
-          <WindowCard portraitSrc={portraitSrc} />
+
+        <ol className="mt-5 grid gap-2">
+          {steps.map((step, index) => {
+            const on = index === active;
+            return (
+              <li
+                key={step.title}
+                className={`flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors duration-500 ${
+                  on ? "bg-white/12" : "bg-transparent"
+                }`}
+              >
+                <span
+                  className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold transition-colors duration-500 ${
+                    on ? "bg-apricot text-navy" : "bg-white/10 text-white/80"
+                  }`}
+                >
+                  {index + 1}
+                </span>
+                <span>
+                  <span className="block text-sm font-bold">{step.title}</span>
+                  <span className="block text-sm text-white/75">{step.body}</span>
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+
+        <div className="mt-4 h-1 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+          <div
+            className="h-full rounded-full bg-apricot transition-[width] duration-700"
+            style={{ width: `${((active + 1) / steps.length) * 100}%` }}
+          />
         </div>
       </div>
     </div>

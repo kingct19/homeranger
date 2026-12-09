@@ -3,7 +3,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { CtaActions } from "@/components/CtaActions";
 import { PageHero } from "@/components/PageHero";
 import { site } from "@/content/site";
-import { CouponBoard } from "@/components/CouponBoard";
+import { CouponBoard, OfferTicker } from "@/components/CouponBoard";
 import { heroPlan, specialsFinePrint } from "@/content/specials";
 import { pageMeta } from "@/lib/seo";
 
@@ -27,12 +27,20 @@ export default function SpecialsPage() {
         ]}
       />
 
+      <OfferTicker />
+
       <section className="bg-background">
         <div className="mx-auto max-w-[1200px] px-5 py-16 lg:py-20">
           <div className="overflow-hidden rounded-2xl bg-navy text-white">
             <div className="grid gap-10 p-8 md:p-12 lg:grid-cols-[0.9fr_1.1fr]">
               <div>
-                <p className="kicker text-apricot">{heroPlan.audience}</p>
+                <span className="float-soft inline-flex items-center gap-2 rounded-full bg-apricot px-3 py-1 text-xs font-bold uppercase tracking-wider text-navy">
+                  <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
+                    <path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" />
+                  </svg>
+                  Free plan
+                </span>
+                <p className="kicker mt-5 text-apricot">{heroPlan.audience}</p>
                 <h2 className="display mt-4 text-4xl text-white md:text-5xl">{heroPlan.name}</h2>
                 <p className="mt-5 max-w-md text-lg text-white/80">{heroPlan.intro}</p>
                 <CtaActions
@@ -44,7 +52,7 @@ export default function SpecialsPage() {
               </div>
               <ul className="grid gap-4 sm:grid-cols-2">
                 {heroPlan.perks.map((perk) => (
-                  <li key={perk.title} className="rounded-xl border border-white/20 p-5">
+                  <li key={perk.title} className="rounded-xl border border-white/15 bg-white/[0.04] p-5 transition duration-300 hover:-translate-y-1 hover:border-apricot/60 hover:bg-white/[0.08]">
                     <h3 className="text-lg font-bold text-white">{perk.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-white/75">{perk.body}</p>
                   </li>
@@ -52,10 +60,15 @@ export default function SpecialsPage() {
               </ul>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-20 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <section className="bg-sand">
+        <div className="mx-auto max-w-[1200px] px-5 py-16 lg:py-20">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <h2 className="font-display text-4xl text-foreground md:text-[44px]">Coupons for every season</h2>
+              <p className="kicker text-copper">Tap · Reveal · Book</p>
+              <h2 className="font-display mt-3 text-4xl text-navy md:text-[44px]">Coupons for every season</h2>
               <p className="mt-3 max-w-2xl text-mute">
                 Pick an offer, tap to reveal its code, and mention it when you book.
               </p>
