@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/faq",
     "/specials",
+    "/financing",
     "/careers",
     "/blog",
     "/commercial-plans",

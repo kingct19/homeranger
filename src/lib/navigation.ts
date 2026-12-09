@@ -25,7 +25,17 @@ function svc(slug: string, label?: string): NavLink {
 export function mainNav(): NavItem[] {
   return [
     {
-      label: "Air Conditioning",
+      label: "Heating",
+      href: servicePath("heating"),
+      links: [
+        svc("heating", "Heating Services"),
+        svc("furnace-repair"),
+        svc("furnace-replacement"),
+        svc("heat-pumps"),
+      ],
+    },
+    {
+      label: "Cooling",
       href: servicePath("air-conditioning"),
       links: [
         svc("air-conditioning", "AC Services"),
@@ -37,20 +47,22 @@ export function mainNav(): NavItem[] {
       ],
     },
     {
-      label: "Heating",
-      href: servicePath("heating"),
+      label: "Savings",
+      href: "/specials",
       links: [
-        svc("heating", "Heating Services"),
-        svc("furnace-repair"),
-        svc("furnace-replacement"),
-        svc("heat-pumps"),
+        { label: "Current Specials", href: "/specials" },
+        svc("maintenance-plans", "Club Membership"),
       ],
+    },
+    {
+      label: "Financing",
+      href: "/financing",
     },
     {
       label: "Maintenance",
       href: servicePath("maintenance-plans"),
       links: [
-        svc("maintenance-plans", "Homeowner Plans"),
+        svc("maintenance-plans", "Club Membership"),
         svc("ac-maintenance"),
         svc("home-sale-inspections"),
         { label: "Commercial Plans", href: "/commercial-plans" },
@@ -65,10 +77,6 @@ export function mainNav(): NavItem[] {
         svc("indoor-air-quality"),
         { label: "Reliability Plans", href: "/commercial-plans" },
       ],
-    },
-    {
-      label: "Specials",
-      href: "/specials",
     },
     {
       label: "Service Areas",
@@ -137,6 +145,7 @@ export const serviceGroups: { title: string; slugs: string[] }[] = [
 
 export const companyLinks: NavLink[] = [
   { label: "Specials", href: "/specials" },
+  { label: "Financing", href: "/financing" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
   { label: "Terminology", href: "/hvac-terminology" },

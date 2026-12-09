@@ -67,70 +67,48 @@ export const specials: Special[] = [
 ];
 
 export const clubPlan = {
-  name: "Home Ranger Club Membership",
+  name: "Club Membership",
   price: "$99",
   period: "per year",
-  renewal: "Renews automatically each year.",
-  intro:
-    "Two full tune-ups a year, faster service when something breaks, and savings that keep paying off, down to the day you replace the system.",
-  visits: [
-    { points: "18-point", title: "Furnace tune-up", season: "Fall" },
-    { points: "26-point", title: "A/C tune-up", season: "Spring" },
-  ],
+  renewal: "Auto-renews yearly until canceled.",
   perks: [
     {
-      title: "Priority service",
-      body: "Members move to the front of the schedule when the board is full.",
+      title: "Two tune-ups a year",
+      body: "One 18-point furnace/heater tune-up and one 26-point A/C tune-up per year.",
+    },
+    { title: "Priority service", body: "Members go to the front of the schedule." },
+    {
+      title: "Two-hour arrival window",
+      body: "Guaranteed arrival within a two-hour service window.",
     },
     {
-      title: "Guaranteed 2-hour arrival window",
-      body: "You get a two-hour window, not an all-day wait.",
-    },
-    {
-      title: "10% off repairs",
-      body: "Also 10% off air quality products and Wi-Fi thermostats.",
+      title: "10% off",
+      body: "Repairs, indoor air quality products, and Wi-Fi thermostats.",
     },
     {
       title: "Extended repair warranty",
-      body: "Repairs stay covered for as long as you stay a member.",
+      body: "For as long as you stay a member. Excludes compressors, heat exchangers, coils, and refrigerant leaks.",
     },
     {
-      title: "Plan moves with you",
-      body: "Sell the house and take your membership to the next one.",
+      title: "Fees toward a new system",
+      body: "100% of annual fees toward a full system replacement; 50% toward a partial replacement.",
+    },
+    {
+      title: "Transfers with you",
+      body: "If you move within our service area.",
     },
   ],
-  credit: {
-    title: "Your fees come back when you replace",
-    body: "Every annual fee you have paid goes toward a new system.",
-    tiers: [
-      { amount: "100%", label: "toward a full system replacement" },
-      { amount: "50%", label: "toward a partial replacement" },
-    ],
-  },
-};
-
-export const heroPlan = {
-  name: "Home Ranger Hero Plan",
-  audience: "Free for veterans, active military, police, and firefighters",
-  intro: "A thank-you for serving the country and the communities we work in.",
-  perks: [
-    {
-      title: "Free system tune-ups",
-      body: "Every system in the house, up to two visits a year.",
-    },
-    {
-      title: "No diagnostic fee on breakdowns",
-      body: "You never pay to find out what failed.",
-    },
-    {
-      title: "25% off parts and refrigerant",
-      body: "On any repair we quote and you approve.",
-    },
-    {
-      title: "48-hour priority service",
-      body: "You move to the front of the schedule. We will be at the house within 48 hours of your request.",
-    },
-  ],
+  comparison: [
+    { feature: "18-point furnace/heater tune-up, once a year", member: "Included", nonMember: false },
+    { feature: "26-point A/C tune-up, once a year", member: "Included", nonMember: false },
+    { feature: "Priority service", member: true, nonMember: false },
+    { feature: "Guaranteed arrival within a two-hour service window", member: true, nonMember: false },
+    { feature: "Repairs, indoor air quality products, and Wi-Fi thermostats", member: "10% off", nonMember: false },
+    { feature: "Extended repair warranty while you are a member", member: true, nonMember: false },
+    { feature: "Annual fees toward a full system replacement", member: "100%", nonMember: false },
+    { feature: "Annual fees toward a partial replacement", member: "50%", nonMember: false },
+    { feature: "Transfers if you move within our service area", member: true, nonMember: false },
+  ] as { feature: string; member: string | boolean; nonMember: string | boolean }[],
 };
 
 export const specialsFinePrint = [
@@ -138,6 +116,5 @@ export const specialsFinePrint = [
   "One offer per household per visit. Offers cannot be combined with each other or with other discounts.",
   "Mention the offer code when you call or book. Offers apply to residential service in Dallas–Fort Worth and Greater Austin.",
   "Tune-up and safety-check prices are per system. Parts, refrigerant, and repairs found during a visit are quoted separately and need your approval.",
-  "Club Membership is $99 per year and renews automatically. The extended repair warranty lasts while your membership is active and excludes compressors, heat exchangers, coils, and refrigerant leaks. Annual fees paid apply toward a new system: 100% for a full replacement, 50% for a partial replacement. Membership transfers with you if you move.",
-  "Hero Plan enrollment requires proof of service or employment. Plan terms are confirmed in writing when you join.",
+  "Club Membership is $99 per year and auto-renews yearly until canceled. The extended repair warranty lasts as long as you stay a member and excludes compressors, heat exchangers, coils, and refrigerant leaks. Membership transfers if you move within our service area.",
 ];
