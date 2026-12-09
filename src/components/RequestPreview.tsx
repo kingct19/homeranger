@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Clock, MapPin } from "lucide-react";
 import { site } from "@/content/site";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 
 const steps = [
   { title: "Request a visit", body: "Tell us the city and what the house is doing." },
@@ -28,17 +30,17 @@ export function RequestPreview({
   return (
     <div className="flex w-full flex-col justify-between gap-6 lg:h-[520px]">
       <div className="flex flex-wrap gap-2 self-start">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-navy/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+        <Badge className="h-7 gap-1.5 bg-navy/85 px-3 text-xs font-semibold text-white backdrop-blur">
           <Clock className="size-3.5 text-apricot" aria-hidden />
           Open {site.hours}
-        </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-navy/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+        </Badge>
+        <Badge className="h-7 gap-1.5 bg-navy/85 px-3 text-xs font-semibold text-white backdrop-blur">
           <MapPin className="size-3.5 text-apricot" aria-hidden />
           DFW &amp; Greater Austin
-        </span>
+        </Badge>
       </div>
 
-      <div className="rounded-2xl bg-navy/90 p-5 text-white shadow-[0_24px_60px_-24px_rgba(7,30,61,0.8)] ring-1 ring-white/10 backdrop-blur-md">
+      <Card className="gap-0 rounded-2xl bg-navy/90 p-5 text-white shadow-[0_24px_60px_-24px_rgba(7,30,61,0.8)] ring-white/10 backdrop-blur-md">
         <div className="flex items-center gap-3">
           <Image
             src={portraitSrc}
@@ -86,7 +88,7 @@ export function RequestPreview({
             style={{ width: `${((active + 1) / steps.length) * 100}%` }}
           />
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

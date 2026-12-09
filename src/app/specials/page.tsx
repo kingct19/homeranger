@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/CtaBand";
 import { CtaActions } from "@/components/CtaActions";
 import { PageHero } from "@/components/PageHero";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { site } from "@/content/site";
 import { CouponBoard, OfferTicker } from "@/components/CouponBoard";
 import { heroPlan, specialsFinePrint } from "@/content/specials";
@@ -34,12 +36,12 @@ export default function SpecialsPage() {
           <div className="overflow-hidden rounded-2xl bg-navy text-white">
             <div className="grid gap-10 p-8 md:p-12 lg:grid-cols-[0.9fr_1.1fr]">
               <div>
-                <span className="float-soft inline-flex items-center gap-2 rounded-full bg-apricot px-3 py-1 text-xs font-bold uppercase tracking-wider text-navy">
+                <Badge className="float-soft h-7 gap-2 bg-apricot px-3 text-xs font-bold uppercase tracking-wider text-navy">
                   <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
                     <path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" />
                   </svg>
                   Free plan
-                </span>
+                </Badge>
                 <p className="kicker mt-5 text-apricot">{heroPlan.audience}</p>
                 <h2 className="display mt-4 text-4xl text-white md:text-5xl">{heroPlan.name}</h2>
                 <p className="mt-5 max-w-md text-lg text-white/80">{heroPlan.intro}</p>
@@ -52,9 +54,13 @@ export default function SpecialsPage() {
               </div>
               <ul className="grid gap-4 sm:grid-cols-2">
                 {heroPlan.perks.map((perk) => (
-                  <li key={perk.title} className="rounded-xl border border-white/15 bg-white/[0.04] p-5 transition duration-300 hover:-translate-y-1 hover:border-apricot/60 hover:bg-white/[0.08]">
-                    <h3 className="text-lg font-bold text-white">{perk.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/75">{perk.body}</p>
+                  <li key={perk.title}>
+                    <Card className="h-full gap-2 bg-white/[0.04] p-5 text-white ring-white/15 transition duration-300 hover:-translate-y-1 hover:bg-white/[0.08] hover:ring-apricot/60">
+                      <CardTitle className="text-lg font-bold text-white">
+                        <h3>{perk.title}</h3>
+                      </CardTitle>
+                      <CardDescription className="leading-relaxed text-white/75">{perk.body}</CardDescription>
+                    </Card>
                   </li>
                 ))}
               </ul>
