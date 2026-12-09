@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ClubPlan } from "@/components/ClubPlan";
 import { CtaBand } from "@/components/CtaBand";
 import { CtaActions } from "@/components/CtaActions";
 import { PageHero } from "@/components/PageHero";
@@ -12,7 +13,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "HVAC Specials and Coupons",
   description:
-    "Current Home Ranger Services specials in Dallas–Fort Worth and Greater Austin: $69 AC tune-ups, $69 furnace safety checks, free diagnostics with repair, and $500 off a new system.",
+    "Current Home Ranger Services specials in Dallas–Fort Worth and Greater Austin: $69 AC tune-ups, $69 furnace safety checks, free diagnostics with repair, $500 off a new system, and a $99-a-year Club Membership.",
   path: "/specials",
 });
 
@@ -31,7 +32,13 @@ export default function SpecialsPage() {
 
       <OfferTicker />
 
-      <section className="bg-background">
+      <section className="bg-cream" id="club">
+        <div className="mx-auto max-w-[1200px] px-5 pt-16 lg:pt-20">
+          <ClubPlan />
+        </div>
+      </section>
+
+      <section className="bg-cream">
         <div className="mx-auto max-w-[1200px] px-5 py-16 lg:py-20">
           <div className="overflow-hidden rounded-2xl bg-navy text-white">
             <div className="grid gap-10 p-8 md:p-12 lg:grid-cols-[0.9fr_1.1fr]">

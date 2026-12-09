@@ -890,7 +890,7 @@ export const services: Service[] = [
     outcome: "two seasonal visits a year and a written record of what was found",
     intro: [
       "A maintenance membership is worth it when the visits are real. Home Ranger Services plans include a cooling visit and a heating visit, a written list of findings, and reminder scheduling so the furnace is not inspected for the first time on the night it fails.",
-      "Members do not get a scripted replacement pitch. They get priority scheduling when the board is full, and repair pricing quoted the same way as any other customer: before the work starts. Plan details and the current seasonal offer are confirmed when you join, in writing.",
+      "The Home Ranger Club Membership is $99 a year: an 18-point furnace tune-up, a 26-point A/C tune-up, priority service with a guaranteed 2-hour arrival window, and 10% off repairs, air quality products, and Wi-Fi thermostats. Repairs stay under warranty for as long as you stay a member, and every annual fee you pay counts toward a new system when the time comes. Members do not get a scripted replacement pitch, and every repair is still quoted before the work starts.",
     ],
     signs: [
       {
@@ -938,7 +938,15 @@ export const services: Service[] = [
     faqs: [
       {
         q: "What is included in the homeowner plan?",
-        a: "A cooling-season visit, a heating-season visit, a written finding list, and priority scheduling for repairs. Parts and repairs are not prepaid surprises; they are quoted when we find them.",
+        a: "The Club Membership is $99 a year and renews automatically. It includes an 18-point furnace tune-up, a 26-point A/C tune-up, a written finding list, priority service with a guaranteed 2-hour arrival window, 10% off repairs, air quality products, and Wi-Fi thermostats, and an extended repair warranty while you are a member. The warranty excludes compressors, heat exchangers, coils, and refrigerant leaks. Repairs are still quoted when we find them.",
+      },
+      {
+        q: "What happens to my membership fees if I replace the system?",
+        a: "Every annual fee you have paid goes toward the new equipment: 100% for a full system replacement and 50% for a partial replacement.",
+      },
+      {
+        q: "What if I move?",
+        a: "The membership transfers with you to your new home.",
       },
       {
         q: "Does the plan cover both systems in a two-system house?",

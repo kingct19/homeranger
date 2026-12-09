@@ -66,6 +66,49 @@ export const specials: Special[] = [
   },
 ];
 
+export const clubPlan = {
+  name: "Home Ranger Club Membership",
+  price: "$99",
+  period: "per year",
+  renewal: "Renews automatically each year.",
+  intro:
+    "Two full tune-ups a year, faster service when something breaks, and savings that keep paying off, down to the day you replace the system.",
+  visits: [
+    { points: "18-point", title: "Furnace tune-up", season: "Fall" },
+    { points: "26-point", title: "A/C tune-up", season: "Spring" },
+  ],
+  perks: [
+    {
+      title: "Priority service",
+      body: "Members move to the front of the schedule when the board is full.",
+    },
+    {
+      title: "Guaranteed 2-hour arrival window",
+      body: "You get a two-hour window, not an all-day wait.",
+    },
+    {
+      title: "10% off repairs",
+      body: "Also 10% off air quality products and Wi-Fi thermostats.",
+    },
+    {
+      title: "Extended repair warranty",
+      body: "Repairs stay covered for as long as you stay a member.",
+    },
+    {
+      title: "Plan moves with you",
+      body: "Sell the house and take your membership to the next one.",
+    },
+  ],
+  credit: {
+    title: "Your fees come back when you replace",
+    body: "Every annual fee you have paid goes toward a new system.",
+    tiers: [
+      { amount: "100%", label: "toward a full system replacement" },
+      { amount: "50%", label: "toward a partial replacement" },
+    ],
+  },
+};
+
 export const heroPlan = {
   name: "Home Ranger Hero Plan",
   audience: "Free for veterans, active military, police, and firefighters",
@@ -95,5 +138,6 @@ export const specialsFinePrint = [
   "One offer per household per visit. Offers cannot be combined with each other or with other discounts.",
   "Mention the offer code when you call or book. Offers apply to residential service in Dallas–Fort Worth and Greater Austin.",
   "Tune-up and safety-check prices are per system. Parts, refrigerant, and repairs found during a visit are quoted separately and need your approval.",
+  "Club Membership is $99 per year and renews automatically. The extended repair warranty lasts while your membership is active and excludes compressors, heat exchangers, coils, and refrigerant leaks. Annual fees paid apply toward a new system: 100% for a full replacement, 50% for a partial replacement. Membership transfers with you if you move.",
   "Hero Plan enrollment requires proof of service or employment. Plan terms are confirmed in writing when you join.",
 ];
