@@ -1,8 +1,20 @@
 // Current specials. Edit prices, terms, and the end date here; every page
 // that shows an offer reads from this file.
 
-/** Shown on every offer. Change this when the promotion window changes. */
+/** Shown on every offer. Change both lines together when the promotion window changes. */
 export const specialsValidThrough = "January 31, 2027";
+/** The same end date as a timestamp (Central time), used for the live countdown. */
+export const specialsEndsAt = "2027-01-31T23:59:59-06:00";
+
+export type SpecialCategory = "cooling" | "heating" | "repair" | "thanks";
+
+export const specialCategories: { id: SpecialCategory | "all"; label: string }[] = [
+  { id: "all", label: "All offers" },
+  { id: "cooling", label: "Cooling" },
+  { id: "heating", label: "Heating" },
+  { id: "repair", label: "Repair & replace" },
+  { id: "thanks", label: "Thank-you discounts" },
+];
 
 export type Special = {
   /** The big number or word on the card, e.g. "$69". */
@@ -11,6 +23,7 @@ export type Special = {
   body: string;
   /** Short code the customer mentions when booking, so we can track which offer brought them in. */
   code: string;
+  category: SpecialCategory;
 };
 
 export const specials: Special[] = [
@@ -18,37 +31,43 @@ export const specials: Special[] = [
     headline: "$69",
     title: "AC tune-up",
     body: "Clean, test, and check the cooling system before it has to carry a Texas summer.",
-    code: "ACTUNE69",
+    code: "COOLTRAIL69",
+    category: "cooling",
   },
   {
     headline: "$69",
     title: "Furnace safety check",
     body: "Burners, flame sensor, venting, and a carbon monoxide check before the first cold night.",
-    code: "HEAT69",
+    code: "CAMPFIRE69",
+    category: "heating",
   },
   {
     headline: "Free",
     title: "Diagnostic with repair",
     body: "Approve the repair or refrigerant we quote and the diagnostic fee comes off the bill.",
-    code: "FREEDIAG",
+    code: "SCOUTSFREE",
+    category: "repair",
   },
   {
     headline: "$500 off",
     title: "New system replacement",
     body: "Off a full system replacement. Options and the price in writing before any work starts.",
-    code: "SYSTEM500",
+    code: "NEWFRONTIER500",
+    category: "repair",
   },
   {
     headline: "10% off",
     title: "Refrigerant for military & veterans",
     body: "A thank-you to active-duty service members and veterans. Ask when you book.",
-    code: "SERVE10",
+    code: "SALUTE10",
+    category: "thanks",
   },
   {
     headline: "10% off",
     title: "Refrigerant for teachers",
     body: "For classroom teachers and school staff. Ask when you book.",
-    code: "TEACH10",
+    code: "HALLPASS10",
+    category: "thanks",
   },
 ];
 

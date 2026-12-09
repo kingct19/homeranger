@@ -3,7 +3,8 @@ import { CtaBand } from "@/components/CtaBand";
 import { CtaActions } from "@/components/CtaActions";
 import { PageHero } from "@/components/PageHero";
 import { site } from "@/content/site";
-import { heroPlan, specials, specialsFinePrint, specialsValidThrough } from "@/content/specials";
+import { Countdown, CouponBoard } from "@/components/CouponBoard";
+import { heroPlan, specialsFinePrint, specialsValidThrough } from "@/content/specials";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -52,28 +53,21 @@ export default function SpecialsPage() {
             </div>
           </div>
 
-          <h2 className="font-display mt-20 text-4xl text-foreground md:text-[44px]">Coupons for every season</h2>
-          <p className="mt-3 max-w-2xl text-mute">Valid through {specialsValidThrough}. One offer per visit.</p>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {specials.map((offer) => (
-              <li
-                key={offer.code}
-                className="flex flex-col rounded-2xl border-2 border-dashed border-copper/60 bg-background p-7"
-              >
-                <p className="display text-5xl text-copper">{offer.headline}</p>
-                <h3 className="mt-3 text-xl font-bold text-foreground">{offer.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-mute">{offer.body}</p>
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-sm">
-                  <span className="text-mute">
-                    Code <strong className="font-bold tracking-wide text-ink">{offer.code}</strong>
-                  </span>
-                  <a href={site.bookingUrl} className="font-bold text-ink underline underline-offset-4">
-                    Claim offer
-                  </a>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-20 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 className="font-display text-4xl text-foreground md:text-[44px]">Coupons for every season</h2>
+              <p className="mt-3 max-w-2xl text-mute">
+                Pick an offer, tap to reveal its code, and mention it when you book. Valid through {specialsValidThrough}.
+              </p>
+            </div>
+            <div>
+              <p className="kicker mb-2 text-copper">Offers end in</p>
+              <Countdown />
+            </div>
+          </div>
+          <div className="mt-10">
+            <CouponBoard />
+          </div>
 
           <div className="mt-12 max-w-3xl text-sm leading-relaxed text-mute">
             <h2 className="font-bold text-ink">Offer details</h2>
