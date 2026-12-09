@@ -69,7 +69,7 @@ export const specials: Special[] = [
 export const clubPlan = {
   name: "Club Membership",
   price: "$99",
-  period: "per year",
+  period: "per year, per home",
   renewal: "Auto-renews yearly until canceled.",
   perks: [
     {
@@ -116,5 +116,5 @@ export const specialsFinePrint = [
   "One offer per household per visit. Offers cannot be combined with each other or with other discounts.",
   "Mention the offer code when you call or book. Offers apply to residential service in Dallas–Fort Worth and Greater Austin.",
   "Tune-up and safety-check prices are per system. Parts, refrigerant, and repairs found during a visit are quoted separately and need your approval.",
-  "Club Membership is $99 per year and auto-renews yearly until canceled. The extended repair warranty lasts as long as you stay a member and excludes compressors, heat exchangers, coils, and refrigerant leaks. Membership transfers if you move within our service area.",
+  "Club Membership is $99 per year per home and auto-renews yearly until canceled. The extended repair warranty lasts as long as you stay a member and excludes compressors, heat exchangers, coils, and refrigerant leaks. Membership transfers if you move within our service area.",
 ];

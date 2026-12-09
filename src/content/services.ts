@@ -889,7 +889,7 @@ export const services: Service[] = [
       "Home Ranger Services Club Membership for Dallas–Fort Worth and Greater Austin: $99 per year for an 18-point furnace/heater tune-up, a 26-point A/C tune-up, priority service, and 10% off repairs.",
     outcome: "one 18-point furnace/heater tune-up and one 26-point A/C tune-up every year",
     intro: [
-      "Club Membership is $99 per year and auto-renews yearly until canceled. Every year it includes one 18-point furnace/heater tune-up and one 26-point A/C tune-up.",
+      "Club Membership is $99 per year per home and auto-renews yearly until canceled. Every year it includes one 18-point furnace/heater tune-up and one 26-point A/C tune-up.",
       "Members get priority service, guaranteed arrival within a two-hour service window, and 10% off repairs, indoor air quality products, and Wi-Fi thermostats. Repairs carry an extended warranty for as long as you stay a member, excluding compressors, heat exchangers, coils, and refrigerant leaks. 100% of your annual fees go toward a full system replacement, or 50% toward a partial replacement, and the membership transfers with you if you move within our service area.",
     ],
     signs: [
@@ -938,7 +938,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "What does Club Membership cost?",
-        a: "$99 per year. It auto-renews yearly until canceled.",
+        a: "$99 per year per home. It auto-renews yearly until canceled.",
       },
       {
         q: "What is included?",
