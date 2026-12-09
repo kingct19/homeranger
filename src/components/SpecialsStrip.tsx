@@ -13,7 +13,7 @@ export function SpecialsStrip() {
             <h2 className="font-display mt-3 max-w-xl text-4xl text-white md:text-[44px]">Current specials</h2>
             <p className="mt-3 text-white/75">Tap a coupon to reveal its code, then book with it.</p>
           </div>
-          <Link href="/specials" className="btn btn-primary w-fit">
+          <Link href="/specials" className="btn w-fit border-white! bg-transparent text-white hover:bg-white hover:text-navy">
             See all specials
           </Link>
         </div>
