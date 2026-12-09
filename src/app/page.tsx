@@ -6,6 +6,7 @@ import { CtaActions } from "@/components/CtaActions";
 import { InquirySteps } from "@/components/InquirySteps";
 import { JsonLd } from "@/components/JsonLd";
 import { ServiceMap } from "@/components/ServiceMap";
+import { SpecialsStrip } from "@/components/SpecialsStrip";
 import { CtaSection } from "@/components/facade/cta-section";
 import { FaqSection } from "@/components/facade/faq-section";
 import { HeroLocalBusiness } from "@/components/facade/hero-local-business";
@@ -133,6 +134,8 @@ export default function HomePage() {
           { value: homeServices.length, label: "Services linked from this page" },
         ]}
       />
+
+      <SpecialsStrip />
 
       <section className="bg-background">
         <div className="mx-auto max-w-[1200px] px-5 py-16 lg:py-24">

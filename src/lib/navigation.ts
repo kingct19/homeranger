@@ -67,6 +67,10 @@ export function mainNav(): NavItem[] {
       ],
     },
     {
+      label: "Specials",
+      href: "/specials",
+    },
+    {
       label: "Service Areas",
       href: "/service-areas",
       align: "right",
@@ -132,6 +136,7 @@ export const serviceGroups: { title: string; slugs: string[] }[] = [
 ];
 
 export const companyLinks: NavLink[] = [
+  { label: "Specials", href: "/specials" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
   { label: "Terminology", href: "/hvac-terminology" },
