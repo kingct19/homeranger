@@ -41,7 +41,7 @@ const homeServices: { href: string; title: string; icon: BrandIconName; image: s
   {
     href: servicePath("heat-pumps"),
     title: "Heat Pumps",
-    icon: "heating",
+    icon: "heat-pump",
     image: "/photos/outdoor-unit.jpg",
     alt: "Wall-mounted outdoor air conditioner",
     body: "Heating and cooling in one system, sized for the house, with backup heat checked before winter.",
@@ -49,7 +49,7 @@ const homeServices: { href: string; title: string; icon: BrandIconName; image: s
   {
     href: servicePath("heating"),
     title: "Heating Repairs",
-    icon: "heating",
+    icon: "heating-repair",
     image: "/photos/indoor-service.jpg",
     alt: "Technician checking gauges on an indoor heating and cooling unit",
     body: "Furnace and heat-pump fixes, with the price in writing before any work starts.",
