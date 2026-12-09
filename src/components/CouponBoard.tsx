@@ -1,62 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   specialCategories,
   specials,
-  specialsEndsAt,
   type Special,
   type SpecialCategory,
 } from "@/content/specials";
 import { site } from "@/content/site";
 
 type Filter = SpecialCategory | "all";
-
-function useCountdown(endsAt: string) {
-  // Computed after mount so the server and client render the same markup.
-  const [left, setLeft] = useState<{ days: number; hours: number; minutes: number } | null>(null);
-  useEffect(() => {
-    const end = new Date(endsAt).getTime();
-    const tick = () => {
-      const ms = Math.max(0, end - Date.now());
-      setLeft({
-        days: Math.floor(ms / 86_400_000),
-        hours: Math.floor((ms % 86_400_000) / 3_600_000),
-        minutes: Math.floor((ms % 3_600_000) / 60_000),
-      });
-    };
-    tick();
-    const id = window.setInterval(tick, 30_000);
-    return () => window.clearInterval(id);
-  }, [endsAt]);
-  return left;
-}
-
-export function Countdown({ tone = "light" }: { tone?: "light" | "dark" }) {
-  const left = useCountdown(specialsEndsAt);
-  const box = tone === "dark" ? "bg-white/10 text-white" : "bg-navy text-white";
-  const units = left
-    ? [
-        { value: left.days, label: "days" },
-        { value: left.hours, label: "hrs" },
-        { value: left.minutes, label: "min" },
-      ]
-    : [
-        { value: "–", label: "days" },
-        { value: "–", label: "hrs" },
-        { value: "–", label: "min" },
-      ];
-  return (
-    <div className="flex items-center gap-2" aria-label="Time left on current specials">
-      {units.map((unit) => (
-        <span key={unit.label} className={`flex min-w-16 flex-col items-center rounded-xl px-3 py-2 ${box}`}>
-          <span className="display text-2xl tabular-nums">{unit.value}</span>
-          <span className="text-[11px] font-semibold uppercase tracking-wider opacity-80">{unit.label}</span>
-        </span>
-      ))}
-    </div>
-  );
-}
 
 function CouponCard({ offer }: { offer: Special }) {
   const [revealed, setRevealed] = useState(false);

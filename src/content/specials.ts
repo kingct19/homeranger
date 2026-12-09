@@ -1,11 +1,6 @@
 // Current specials. Edit prices, terms, and the end date here; every page
 // that shows an offer reads from this file.
 
-/** Shown on every offer. Change both lines together when the promotion window changes. */
-export const specialsValidThrough = "January 31, 2027";
-/** The same end date as a timestamp (Central time), used for the live countdown. */
-export const specialsEndsAt = "2027-01-31T23:59:59-06:00";
-
 export type SpecialCategory = "cooling" | "heating" | "repair" | "thanks";
 
 export const specialCategories: { id: SpecialCategory | "all"; label: string }[] = [
@@ -96,7 +91,7 @@ export const heroPlan = {
 };
 
 export const specialsFinePrint = [
-  `Offers valid through ${specialsValidThrough}.`,
+  "Offers and prices may change or end without notice. The offer shown when you book is the one we honor.",
   "One offer per household per visit. Offers cannot be combined with each other or with other discounts.",
   "Mention the offer code when you call or book. Offers apply to residential service in Dallas–Fort Worth and Greater Austin.",
   "Tune-up and safety-check prices are per system. Parts, refrigerant, and repairs found during a visit are quoted separately and need your approval.",

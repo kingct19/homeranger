@@ -3,8 +3,8 @@ import { CtaBand } from "@/components/CtaBand";
 import { CtaActions } from "@/components/CtaActions";
 import { PageHero } from "@/components/PageHero";
 import { site } from "@/content/site";
-import { Countdown, CouponBoard } from "@/components/CouponBoard";
-import { heroPlan, specialsFinePrint, specialsValidThrough } from "@/content/specials";
+import { CouponBoard } from "@/components/CouponBoard";
+import { heroPlan, specialsFinePrint } from "@/content/specials";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -18,9 +18,9 @@ export default function SpecialsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Limited-time offers"
+        eyebrow="Ways to save"
         title="Current specials"
-        description={`Save on tune-ups, repairs, and new systems. Mention the offer code when you call ${site.phoneDisplay} or book online. Offers end ${specialsValidThrough}.`}
+        description={`Save on tune-ups, repairs, and new systems. Mention the offer code when you call ${site.phoneDisplay} or book online.`}
         crumbs={[
           { label: "Home", href: "/" },
           { label: "Specials" },
@@ -57,12 +57,8 @@ export default function SpecialsPage() {
             <div>
               <h2 className="font-display text-4xl text-foreground md:text-[44px]">Coupons for every season</h2>
               <p className="mt-3 max-w-2xl text-mute">
-                Pick an offer, tap to reveal its code, and mention it when you book. Valid through {specialsValidThrough}.
+                Pick an offer, tap to reveal its code, and mention it when you book.
               </p>
-            </div>
-            <div>
-              <p className="kicker mb-2 text-copper">Offers end in</p>
-              <Countdown />
             </div>
           </div>
           <div className="mt-10">
@@ -81,7 +77,7 @@ export default function SpecialsPage() {
       </section>
 
       <CtaBand
-        title="Claim an offer before it ends"
+        title="Ready to claim an offer?"
         body="Call or book online and mention the offer code. We confirm the price in writing before any work starts."
       />
     </>
