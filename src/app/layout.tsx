@@ -45,6 +45,11 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           tone="dark"
           messages={[
             {
+              text: "$69 AC tune-ups, $69 furnace safety checks, and $500 off a new system.",
+              href: "/specials",
+              linkLabel: "See specials",
+            },
+            {
               text: "Heating, cooling, and indoor air in Dallas–Fort Worth and Greater Austin.",
               href: "/contact",
               linkLabel: "Request service",

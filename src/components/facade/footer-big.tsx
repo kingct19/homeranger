@@ -58,7 +58,7 @@ const quickLinks: FooterBigLink[] = [
   { label: "AC Repair", href: servicePath("ac-repair") },
   { label: "Furnace Repair", href: servicePath("furnace-repair") },
   { label: "Heat Pumps", href: servicePath("heat-pumps") },
-  { label: "Maintenance Plans", href: servicePath("maintenance-plans") },
+  { label: "Club Membership", href: servicePath("maintenance-plans") },
   { label: "Commercial", href: servicePath("commercial-hvac") },
   { label: "Commercial Reliability Plans", href: "/commercial-plans" },
   { label: "Home Sale Inspections", href: servicePath("home-sale-inspections") },

@@ -6,6 +6,7 @@ import { CtaActions } from "@/components/CtaActions";
 import { InquirySteps } from "@/components/InquirySteps";
 import { JsonLd } from "@/components/JsonLd";
 import { ServiceMap } from "@/components/ServiceMap";
+import { SpecialsStrip } from "@/components/SpecialsStrip";
 import { CtaSection } from "@/components/facade/cta-section";
 import { FaqSection } from "@/components/facade/faq-section";
 import { HeroLocalBusiness } from "@/components/facade/hero-local-business";
@@ -40,7 +41,7 @@ const homeServices: { href: string; title: string; icon: BrandIconName; image: s
   {
     href: servicePath("heat-pumps"),
     title: "Heat Pumps",
-    icon: "heating",
+    icon: "heat-pump",
     image: "/photos/outdoor-unit.jpg",
     alt: "Wall-mounted outdoor air conditioner",
     body: "Heating and cooling in one system, sized for the house, with backup heat checked before winter.",
@@ -48,7 +49,7 @@ const homeServices: { href: string; title: string; icon: BrandIconName; image: s
   {
     href: servicePath("heating"),
     title: "Heating Repairs",
-    icon: "heating",
+    icon: "heating-repair",
     image: "/photos/indoor-service.jpg",
     alt: "Technician checking gauges on an indoor heating and cooling unit",
     body: "Furnace and heat-pump fixes, with the price in writing before any work starts.",
@@ -133,6 +134,8 @@ export default function HomePage() {
           { value: homeServices.length, label: "Services linked from this page" },
         ]}
       />
+
+      <SpecialsStrip />
 
       <section className="bg-background">
         <div className="mx-auto max-w-[1200px] px-5 py-16 lg:py-24">
