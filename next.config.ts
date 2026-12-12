@@ -99,7 +99,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/reviews", destination: "/", permanent: false },
-      { source: "/financing", destination: "/", permanent: false },
       { source: "/promotions", destination: "/", permanent: false },
     ];
   },
