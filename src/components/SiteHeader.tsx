@@ -4,7 +4,7 @@ import { Logo } from "@/components/Logo";
 import { MobileNav } from "@/components/MobileNav";
 import { mainNav, type NavItem } from "@/lib/navigation";
 
-const headerLabels = ["Heating", "Cooling", "Savings", "Financing", "Service Areas", "About"];
+const headerLabels = ["Heating", "Cooling", "Savings", "Service Areas", "About"];
 
 function Chevron() {
   return (
