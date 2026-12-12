@@ -52,11 +52,8 @@ export function mainNav(): NavItem[] {
       links: [
         { label: "Current Specials", href: "/specials" },
         svc("maintenance-plans", "Club Membership"),
+        { label: "Financing", href: "/financing" },
       ],
-    },
-    {
-      label: "Financing",
-      href: "/financing",
     },
     {
       label: "Maintenance",
