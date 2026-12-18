@@ -6,6 +6,7 @@
  */
 export const site = {
   name: "Home Ranger Services",
+  tagline: "Your Home. Ranger Protected.™",
   url: "https://homerangerservices.com",
   email: "service@homerangerservices.com",
   phoneTel: "+15128664585",

@@ -2,7 +2,7 @@
 
 ## Identity
 Brand: Home Ranger Services. Category: residential heating, cooling, and indoor air quality.
-Primary tagline: **Trusted comfort. Stronger homes.**
+Primary tagline: **Your Home. Ranger Protected.™**
 Service descriptor: **Heating | Cooling | Air Quality**
 Voice: friendly, capable, clear, reassuring. Explain the problem and next step plainly. Use the illustrated technician as a welcoming guide.
 

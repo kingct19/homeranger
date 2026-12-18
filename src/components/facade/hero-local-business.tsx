@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check } from "lucide-react";
 import { HeroReel } from "@/components/HeroReel";
 import { RequestPreview } from "@/components/RequestPreview";
+import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 export interface HeroLocalBusinessProps {
@@ -60,7 +61,7 @@ function WordSwap({ words, interval }: { words: string[]; interval: number }) {
 
 export function HeroLocalBusiness({
   rotatingWords = ["Heating", "Cooling", "Air quality"],
-  headline = "Trusted comfort. Stronger homes.",
+  headline = site.tagline,
   description = "Heating, cooling, and indoor air for homes and small businesses in Dallas–Fort Worth and Greater Austin. We explain the problem, then the next step.",
   actions,
   trustItems = [

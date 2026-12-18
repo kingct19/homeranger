@@ -147,7 +147,7 @@ function FooterAnchor({
 
 export function FooterBig({
   businessName = site.name,
-  tagline = "Heating, cooling, and indoor air for Dallas–Fort Worth and Greater Austin.",
+  tagline = site.tagline,
   columns = [
     { title: "Quick Links", links: quickLinks },
     { title: "Resources", links: companyLinks },

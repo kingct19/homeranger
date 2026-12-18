@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { site } from "@/content/site";
 
 export const runtime = "nodejs";
 export const alt = "Home Ranger Services — HVAC in Dallas and Austin";
@@ -16,6 +17,7 @@ export default async function OpenGraphImage() {
     readFile(join(process.cwd(), "public/brand/logos/home-ranger-reversed.png")),
     readFile(join(process.cwd(), "public/brand/mascot/home-ranger-technician.png")),
   ]);
+  const [taglineLead, taglineClose] = site.tagline.split(". ");
 
   return new ImageResponse(
     (
@@ -64,8 +66,8 @@ export default async function OpenGraphImage() {
               letterSpacing: -1,
             }}
           >
-            <div style={{ display: "flex" }}>Trusted comfort.</div>
-            <div style={{ display: "flex" }}>Stronger homes.</div>
+            <div style={{ display: "flex" }}>{taglineLead}.</div>
+            <div style={{ display: "flex" }}>{taglineClose}</div>
           </div>
           <div
             style={{

@@ -35,7 +35,7 @@ export function customerThankYou(name: string) {
           <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #e2e8ee;">
             <tr>
               <td style="padding:0;line-height:0;font-size:0;">
-                <img src="${banner}" width="600" alt="Home Ranger Services. Heating, cooling, and air quality. Trusted comfort. Stronger homes." style="display:block;width:100%;max-width:600px;height:auto;border:0;" />
+                <img src="${banner}" width="600" alt="Home Ranger Services. Heating, cooling, and air quality. Your Home. Ranger Protected.™" style="display:block;width:100%;max-width:600px;height:auto;border:0;" />
               </td>
             </tr>
             <tr>

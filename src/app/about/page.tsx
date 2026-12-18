@@ -4,42 +4,16 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBand } from "@/components/CtaBand";
 import { WorkVideo } from "@/components/WorkVideo";
+import { coreValues, missionStatement, visionStatement } from "@/content/company";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "About Home Ranger Services",
   description:
-    "Home Ranger Services is a heating and cooling company for Dallas–Fort Worth and Greater Austin. Diagnosis first, written prices, and work that matches the house.",
+    "Home Ranger Services is a heating and cooling company for Dallas–Fort Worth and Greater Austin. We measure success by the quality of our work, the reliability of our service, and the satisfaction of every customer we serve.",
   path: "/about",
 });
-
-const values = [
-  {
-    title: "Respect first",
-    body: "Shoe covers, a clear path to the equipment, and a clean work area are part of the job. The house is not something we leave behind.",
-  },
-  {
-    title: "No pressure",
-    body: "We explain the options and the price in writing. You decide. Replacement is a recommendation only when a repair is unsafe or a poor way to spend the money.",
-  },
-  {
-    title: "Show up ready",
-    body: "The visit is scheduled against the other jobs in that metro. If the window changes, you hear it from us.",
-  },
-  {
-    title: "Real accountability",
-    body: "If the explanation or the bill does not match what you approved, say so. We would rather correct the job than collect a softer sentence.",
-  },
-  {
-    title: "Honest workmanship",
-    body: "We test the system that is actually failing. We do not replace parts on a healthy one, and we do not add refrigerant without saying why the charge was low.",
-  },
-  {
-    title: "The house over the sale",
-    body: "A maintenance visit is a written list of findings, not an opening pitch. A failed part is quoted as a repair when the rest of the system is sound.",
-  },
-];
 
 export default function AboutPage() {
   return (
@@ -54,9 +28,25 @@ export default function AboutPage() {
           />
           <p className="kicker mt-8 text-copper">About Home Ranger Services</p>
           <h1 className="display mt-3 text-4xl text-navy md:text-6xl">Who we are</h1>
+          <p className="mt-4 text-xl font-semibold text-navy">{site.tagline}</p>
           <p className="mt-5 text-lg leading-relaxed text-mute">
             Home Ranger Services works in Dallas–Fort Worth and Greater Austin. The standard is the same in both: show up when we said we would, explain the problem in plain language, and recommend only the work the house needs.
           </p>
+        </div>
+      </section>
+
+      <section className="bg-[#f6f7f8]">
+        <div className="mx-auto grid max-w-[1200px] gap-8 px-5 py-14 lg:grid-cols-2 lg:py-20">
+          <article className="rounded-2xl border border-line bg-white p-8">
+            <p className="kicker text-copper">Mission statement</p>
+            <h2 className="display mt-3 text-3xl text-navy md:text-4xl">How we measure success</h2>
+            <p className="mt-5 text-lg leading-relaxed text-mute">{missionStatement}</p>
+          </article>
+          <article className="rounded-2xl border border-line bg-white p-8">
+            <p className="kicker text-copper">Vision statement</p>
+            <h2 className="display mt-3 text-3xl text-navy md:text-4xl">Where we are headed</h2>
+            <p className="mt-5 text-lg leading-relaxed text-mute">{visionStatement}</p>
+          </article>
         </div>
       </section>
 
@@ -121,16 +111,17 @@ export default function AboutPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-[1200px] px-5 py-14 lg:py-20">
-          <p className="kicker text-copper">Our values</p>
+          <p className="kicker text-copper">Core values</p>
           <h2 className="display mt-3 max-w-3xl text-4xl text-navy md:text-5xl">The values that drive the visit</h2>
-          <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {values.map((value) => (
+          <ol className="mt-10 grid gap-8 sm:grid-cols-2">
+            {coreValues.map((value, index) => (
               <li key={value.title}>
-                <h3 className="text-xl font-bold text-navy">{value.title}</h3>
+                <p className="text-sm font-bold tracking-[0.14em] text-copper">{String(index + 1).padStart(2, "0")}</p>
+                <h3 className="mt-2 text-xl font-bold text-navy">{value.title}</h3>
                 <p className="mt-2 leading-relaxed text-mute">{value.body}</p>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 
