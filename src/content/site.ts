@@ -15,7 +15,7 @@ export const site = {
   bookingUrl:
     "https://book.housecallpro.com/book/Home-Ranger-Services/d658c4f56ca1480b88f57e41de32b52d?v2=true",
   hours: "8 a.m.–7 p.m.",
-  license: "",
+  license: "TACLB00157809E",
   description:
     "Home Ranger Services repairs, maintains, and replaces heating and cooling systems for homes and small businesses in Dallas–Fort Worth and Greater Austin.",
 } as const;

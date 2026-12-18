@@ -1,4 +1,5 @@
 import type { Faq } from "@/content/types";
+import { site } from "@/content/site";
 
 export const faqs: Faq[] = [
   {
@@ -27,7 +28,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Will you show me a license and insurance?",
-    a: "Ask for the Texas Air Conditioning and Refrigeration Contractor license and the insurance certificate when you book. Both should be available before anyone works in the house. If a license number is posted on this site, it is the number we want you to check.",
+    a: `Ask for the Texas Air Conditioning and Refrigeration Contractor license and the insurance certificate when you book. Both should be available before anyone works in the house. Our license number is ${site.license}.`,
   },
   {
     q: "How soon can you get here in a heat wave?",
